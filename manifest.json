@@ -1,0 +1,47 @@
+{
+    "manifest_version": 3,
+    "name": "YT Content Genius",
+    "version": "4.0.0",
+    "description": "Analyse une chaîne YouTube et génère des idées de contenus originales via IA.",
+    "permissions": [
+        "storage",
+        "activeTab"
+    ],
+    "host_permissions": [
+        "https://transcriptapi.com/*",
+        "https://generativelanguage.googleapis.com/*",
+        "https://www.googleapis.com/*",
+        "https://*.youtube.com/*"
+    ],
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/icon.svg",
+            "48": "icons/icon.svg",
+            "128": "icons/icon.svg"
+        }
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "options_page": "options.html",
+    "content_scripts": [
+        {
+            "matches": [
+                "https://www.youtube.com/*"
+            ],
+            "js": [
+                "scripts/content.js"
+            ],
+            "css": [
+                "scripts/content.css"
+            ],
+            "run_at": "document_idle"
+        }
+    ],
+    "icons": {
+        "16": "icons/icon.svg",
+        "48": "icons/icon.svg",
+        "128": "icons/icon.svg"
+    }
+}

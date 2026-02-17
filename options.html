@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Options — YT Content Genius</title>
+    <style>
+        body {
+            width: 520px;
+            min-height: auto;
+        }
+
+        .app {
+            height: auto;
+            gap: 12px;
+        }
+
+        .panel {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(16px);
+            border-radius: var(--radius);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text2);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .field-label .material-icons-round {
+            font-size: 14px;
+            color: var(--blue);
+        }
+
+        .field input,
+        .field select {
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 13px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--blue);
+        }
+
+        .field-hint {
+            font-size: 10.5px;
+            color: var(--muted);
+        }
+
+        .field-optional {
+            font-size: 9px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            padding: 2px 6px;
+            background: var(--surface);
+            border-radius: 4px;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        #status-msg {
+            font-size: 11px;
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        #status-msg .material-icons-round {
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 10px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 700;
+            padding-bottom: 4px;
+            border-bottom: 1px solid var(--border);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+
+        <header class="header glass">
+            <div class="brand">
+                <div class="logo-icon">
+                    <img src="icons/icon.svg" alt="Logo" />
+                </div>
+                <div>
+                    <div class="title">Paramètres</div>
+                    <div class="subtitle">Clés API · Configuration · Stockage local sécurisé</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="panel">
+
+            <div class="section-title">Clés obligatoires</div>
+
+            <div class="field">
+                <label class="field-label">
+                    <span class="material-icons-round">key</span> Clé TranscriptAPI
+                </label>
+                <input id="transcript-key" type="password" placeholder="Colle ta clé ici (le code ajoute 'Bearer ')" />
+                <div class="field-hint">Colle uniquement la clé — le code ajoute automatiquement "Bearer ".</div>
+            </div>
+
+            <div class="field">
+                <label class="field-label">
+                    <span class="material-icons-round">vpn_key</span> Clé Gemini (Google AI Studio)
+                </label>
+                <input id="gemini-key" type="password" placeholder="AIzaSy..." />
+            </div>
+
+            <div class="field">
+                <label class="field-label">
+                    <span class="material-icons-round">psychology</span> Modèle IA
+                </label>
+                <select id="gemini-model">
+                    <option value="gemini-2.5-flash">gemini-2.5-flash (rapide)</option>
+                    <option value="gemini-2.5-pro">gemini-2.5-pro (plus profond)</option>
+                </select>
+                <div class="field-hint">Tu peux changer de modèle sans toucher au code.</div>
+            </div>
+
+        </div>
+
+        <div class="panel">
+
+            <div class="section-title">Clés optionnelles</div>
+
+            <div class="field">
+                <label class="field-label">
+                    <span class="material-icons-round">comment</span> Clé YouTube Data API v3
+                    <span class="field-optional">optionnel</span>
+                </label>
+                <input id="youtube-data-key" type="password" placeholder="AIzaSy... (Google Cloud Console)" />
+                <div class="field-hint">Active l'analyse des commentaires. Gratuite sur Google Cloud Console → APIs →
+                    YouTube Data API v3.</div>
+            </div>
+
+        </div>
+
+        <div class="panel">
+            <div class="btn-row">
+                <button id="save-btn" class="btn primary-btn">
+                    <span class="material-icons-round">save</span> Enregistrer
+                </button>
+                <button id="clear-btn" class="btn" style="background:var(--surface);border:1px solid var(--border);">
+                    <span class="material-icons-round">delete_sweep</span> Effacer tout
+                </button>
+            </div>
+
+            <div id="status-msg"></div>
+        </div>
+
+    </div>
+
+    <script src="options.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" />
+  <link rel="stylesheet" href="popup.css" />
+  <title>YT Content Genius</title>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- ── HEADER ──────────────────────────────── -->
+    <header class="header glass">
+      <div class="brand">
+        <div class="logo-icon">
+          <img src="icons/icon.svg" alt="Logo" />
+        </div>
+        <div>
+          <div class="title">YT Content Genius</div>
+          <div class="subtitle">Scan · Sélection · Mix IA</div>
+        </div>
+      </div>
+      <button id="open-options" class="icon-btn" title="Paramètres">
+        <span class="material-icons-round">settings</span>
+      </button>
+    </header>
+
+    <!-- ── TABS ────────────────────────────────── -->
+    <nav class="tabs">
+      <button class="tab active" data-tab="scan">
+        <span class="material-icons-round">travel_explore</span> Scanner
+      </button>
+      <button class="tab" data-tab="chat">
+        <span class="material-icons-round">smart_toy</span> Chat IA
+      </button>
+      <button class="tab" data-tab="history">
+        <span class="material-icons-round">history</span> Historique
+      </button>
+      <button class="tab" data-tab="studio">
+        <span class="material-icons-round">movie_edit</span> Studio
+      </button>
+    </nav>
+
+    <!-- ═══════ TAB: SCAN ═══════════════════════ -->
+    <div id="tab-scan" class="tab-panel active">
+
+      <!-- Favorites / Recent channels -->
+      <div id="favorites-bar" class="fav-bar"></div>
+
+      <section class="search glass-light">
+        <span class="material-icons-round search-icon">search</span>
+        <input id="channel-input" type="text" placeholder="@handle / URL / UC..." />
+        <button id="search-btn" class="btn primary-btn">
+          <span class="material-icons-round">bolt</span> Analyser
+        </button>
+      </section>
+
+      <section class="controls">
+        <div class="control-group">
+          <label class="ctrl-label"><span class="material-icons-round">sort</span> Tri</label>
+          <select id="sort-select" class="select">
+            <option value="views">Plus vues</option>
+            <option value="recent">Plus récentes (RSS)</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="ctrl-label"><span class="material-icons-round">filter_list</span> Max</label>
+          <select id="limit-select" class="select">
+            <option value="15">15</option>
+            <option value="30" selected>30</option>
+            <option value="60">60</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label class="ctrl-label"><span class="material-icons-round">palette</span> Ton</label>
+          <select id="tone-select" class="select">
+            <option value="pro">Professionnel</option>
+            <option value="edu">Éducatif</option>
+            <option value="humor">Humoristique</option>
+            <option value="story">Storytelling</option>
+            <option value="provoc">Provocateur</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Stepper progress -->
+      <div id="stepper" class="stepper hidden">
+        <div class="step" data-step="1">
+          <div class="step-dot"><span class="material-icons-round">link</span></div>
+          <span class="step-label">Résolution</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="2">
+          <div class="step-dot"><span class="material-icons-round">video_library</span></div>
+          <span class="step-label">Vidéos</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="3">
+          <div class="step-dot"><span class="material-icons-round">subtitles</span></div>
+          <span class="step-label">Extraction</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="4">
+          <div class="step-dot"><span class="material-icons-round">psychology</span></div>
+          <span class="step-label">Analyse IA</span>
+        </div>
+      </div>
+
+      <section class="list-section glass-light">
+        <div class="list-header">
+          <div id="status" class="status-bar">
+            <span class="material-icons-round status-icon">info</span>
+            <span id="status-text">Entre une chaîne pour commencer.</span>
+          </div>
+          <!-- Select all / deselect -->
+          <div id="select-actions" class="select-actions hidden">
+            <button id="select-all" class="micro-btn" title="Tout sélectionner">
+              <span class="material-icons-round">select_all</span> Tout
+            </button>
+            <button id="deselect-all" class="micro-btn" title="Désélectionner">
+              <span class="material-icons-round">deselect</span> Aucun
+            </button>
+            <button id="get-titles" class="micro-btn chip-orange" title="Récupérer tous les titres">
+              <span class="material-icons-round">description</span> Titres
+            </button>
+          </div>
+        </div>
+        <!-- Loading spinner -->
+        <div id="loader" class="loader hidden">
+          <div class="spinner"></div>
+          <span id="loader-text">Chargement…</span>
+        </div>
+        <div id="video-list" class="video-list"></div>
+      </section>
+
+      <footer class="footer">
+        <button id="mix-btn" class="btn primary-btn full-w" disabled>
+          <span class="material-icons-round">auto_awesome</span>
+          <span id="mix-btn-text">Générer mon concept</span>
+        </button>
+        <div class="hint">
+          <span class="material-icons-round">tips_and_updates</span>
+          Coche 2-4 vidéos max pour un mix propre.
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- ═══════ TAB: CHAT ═══════════════════════ -->
+    <div id="tab-chat" class="tab-panel">
+
+      <!-- Export bar -->
+      <div class="export-bar glass-light">
+        <button id="export-copy" class="chip-btn" title="Copier">
+          <span class="material-icons-round">content_copy</span> Copier
+        </button>
+        <button id="export-html" class="chip-btn" title="Export HTML">
+          <span class="material-icons-round">code</span> HTML
+        </button>
+        <button id="export-md" class="chip-btn" title="Export Markdown">
+          <span class="material-icons-round">description</span> MD
+        </button>
+        <button id="export-json" class="chip-btn" title="Export JSON">
+          <span class="material-icons-round">data_object</span> JSON
+        </button>
+        <button id="gen-img-prompts" class="chip-btn chip-purple" title="Prompts Midjourney / DALL-E">
+          <span class="material-icons-round">brush</span> Prompts Image
+        </button>
+      </div>
+      <!-- AI Action bar -->
+      <div class="export-bar glass-light">
+        <button id="act-shorts" class="chip-btn chip-orange" title="Convertir en 3 Shorts viraux">
+          <span class="material-icons-round">movie_filter</span> Shorts
+        </button>
+        <button id="act-persona" class="chip-btn chip-blue" title="Réécrire à la manière d'un créateur">
+          <span class="material-icons-round">face</span> Persona
+        </button>
+        <button id="act-clickbait" class="chip-btn chip-red" title="Analyser le niveau de clickbait">
+          <span class="material-icons-round">speed</span> Clickbait
+        </button>
+        <button id="act-trend" class="chip-btn chip-green" title="Vérifier si le sujet est tendance">
+          <span class="material-icons-round">trending_up</span> Trend Pulse
+        </button>
+        <button id="act-thumbnail-ab" class="chip-btn chip-purple" title="A/B test des miniatures">
+          <span class="material-icons-round">compare</span> Thumb A/B
+        </button>
+      </div>
+
+      <!-- Chat messages -->
+      <div id="chat-messages" class="chat-messages">
+        <div class="empty-chat">
+          <span class="material-icons-round">forum</span>
+          <p>Lance une analyse pour voir le résultat ici, puis continue à échanger avec l'IA.</p>
+        </div>
+      </div>
+
+      <!-- Chat input -->
+      <div class="chat-input-bar glass">
+        <input id="chat-input" type="text" placeholder="Pose une question de suivi…" />
+        <button id="chat-send" class="icon-btn send-btn" title="Envoyer">
+          <span class="material-icons-round">send</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ═══════ TAB: STUDIO ═══════════════════════ -->
+    <div id="tab-studio" class="tab-panel">
+      <div class="studio-header glass-light">
+        <div class="studio-title">
+          <span class="material-icons-round">psychology</span>
+          <div>
+            <strong>OMEGA Factory</strong>
+            <div class="subtitle">Multi-Platform Dopamine Engine</div>
+          </div>
+        </div>
+        <select id="platform-select" class="select">
+          <option value="tiktok">TikTok (Scroll Stop)</option>
+          <option value="youtube">YouTube (Binge)</option>
+          <option value="instagram">Instagram (Aesthetic)</option>
+          <option value="facebook">Facebook (Social)</option>
+          <option value="linkedin">LinkedIn (Authority)</option>
+          <option value="twitter_x">Twitter/X (Virality)</option>
+        </select>
+      </div>
+
+      <div class="studio-content glass-light">
+        <div id="studio-concept-box" class="concept-preview">
+          <p class="muted">Sélectionne un concept dans l'onglet Chat pour commencer ou génère un pack complet.</p>
+        </div>
+
+        <div class="studio-actions">
+          <button id="studio-gen-btn" class="btn primary-btn full-w">
+            <span class="material-icons-round">auto_fix_high</span>
+            Générer le Pack OMEGA
+          </button>
+        </div>
+      </div>
+
+      <div id="studio-results" class="studio-results hidden">
+        <!-- Results will be injected here -->
+      </div>
+    </div>
+
+    <!--  script tag usually at the end -->
+    <script src="popup.js"></script>
+  </div>
+</body>
+
+</html>
