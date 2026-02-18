@@ -246,7 +246,17 @@
       </div>
     </div>
 
-    <!--  script tag usually at the end -->
+    <!-- Core modules (no dependencies) -->
+    <script src="js/core/utils.js"></script>
+    <script src="js/core/storage.js"></script>
+    <script src="js/core/api.js"></script>
+
+    <!-- UI modules (depend on core) -->
+    <script src="js/ui/markdown.js"></script>
+    <script src="js/ui/tabs.js"></script>
+    <script src="js/ui/stepper.js"></script>
+
+    <!-- Main orchestrator (depends on all modules) -->
     <script src="popup.js"></script>
   </div>
 </body>
